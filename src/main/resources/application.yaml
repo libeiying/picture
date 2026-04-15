@@ -1,0 +1,56 @@
+spring: # Spring Boot 基础配置
+  profiles: # Profile 环境配置
+    active: ${SPRING_PROFILES_ACTIVE:local} # 默认启用 local，可被环境变量覆盖
+  application: # 应用信息
+    name: picture # 应用名
+
+  datasource:
+    url: ${DATASOURCE_URL:}
+    username: ${DATASOURCE_USERNAME:}
+    password: ${DATASOURCE_PASSWORD:}
+
+picture: # 图片搜索下载业务配置根节点
+  pexels: # Pexels API 配置
+    api-key: ${PEXELS_API_KEY:} # Pexels 访问密钥（建议走环境变量）
+    base-url: ${PEXELS_BASE_URL:} # Pexels API 基础地址
+    default-per-page: ${PEXELS_DEFAULT_PER_PAGE:30} # 单次搜索默认返回数量
+    max-pages: ${PEXELS_MAX_PAGES:3} # 编排搜索时最多翻页次数
+  llm: # LLM 编排配置
+    enabled: ${LLM_ENABLED:true} # 是否启用 LLM 编排逻辑
+    model: ${LLM_MODEL:gpt-4o-mini} # 使用的模型名
+    api-key: ${LLM_API_KEY:} # LLM 平台访问密钥
+    base-url: ${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1} # OpenAI 兼容网关地址（百炼兼容模式）
+  download: # 图片下载配置
+    base-dir: ${PICTURE_DOWNLOAD_BASE_DIR:downloads} # 本地下载根目录
+    max-concurrency: ${PICTURE_DOWNLOAD_MAX_CONCURRENCY:4} # 下载并发数
+    connect-timeout-ms: ${PICTURE_DOWNLOAD_CONNECT_TIMEOUT_MS:5000} # 建连超时毫秒
+    read-timeout-ms: ${PICTURE_DOWNLOAD_READ_TIMEOUT_MS:20000} # 读取响应超时毫秒
+  filter: # 图片过滤配置
+    min-width: ${PICTURE_FILTER_MIN_WIDTH:1280} # 最小宽度阈值
+    min-height: ${PICTURE_FILTER_MIN_HEIGHT:720} # 最小高度阈值
+    allowed-orientations: ${PICTURE_FILTER_ALLOWED_ORIENTATIONS:landscape,portrait,square} # 允许的构图方向
+  generated: # 生成图片本地存储配置
+    base-dir: ${PICTURE_GENERATED_BASE_DIR:generated} # 生成图片保存根目录
+  multimodal: # 多模态描述模型配置
+    model: ${PICTURE_MULTIMODAL_MODEL:gpt-4o-mini} # 图像理解模型名
+    timeout-ms: ${PICTURE_MULTIMODAL_TIMEOUT_MS:30000} # 图像描述超时
+  generation: # 生图模型配置
+    model: ${PICTURE_GENERATION_MODEL:gpt-image-1} # 图片生成模型名
+    size: ${PICTURE_GENERATION_SIZE:1024x1024} # 生成分辨率
+    timeout-ms: ${PICTURE_GENERATION_TIMEOUT_MS:60000} # 生图超时
+    max-per-source: ${PICTURE_GENERATION_MAX_PER_SOURCE:1} # 每张素材图最大生成张数
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+springdoc: # OpenAPI/Swagger 文档配置
+  api-docs: # OpenAPI JSON 配置
+    enabled: true # 开启 /v3/api-docs
+  swagger-ui: # Swagger UI 配置
+    enabled: true # 开启 /swagger-ui/index.html
+
+knife4j: # Knife4j 配置
+  enable: true # 开启 Knife4j 增强文档
+  setting: # 文档界面设置
+    language: zh_cn # 文档界面语言为中文
